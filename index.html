@@ -1,61 +1,90 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Philadelphia Baptist Church Choir — Welcome to 2027</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080e20">
+  <meta name="description" content="Welcome to 2027 with the Philadelphia Baptist Church Choir. A celebration of faith, unity, music and thanksgiving.">
+  <title>Philadelphia Baptist Church Choir | Welcome 2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --navy-dark: #070d1f;
-      --navy-mid: #101d3d;
-      --gold: #f3c65f;
-      --gold-soft: #ffe7a3;
-      --cream: #f8f5ec;
-      --muted: #c8d2e8;
-      --card-bg: rgba(16, 29, 61, 0.82);
-      --border: rgba(243, 198, 95, 0.35);
+      --navy: #080e20;
+      --navy-light: #111d38;
+      --navy-card: #14213d;
+      --gold: #dcb65c;
+      --gold-light: #f5dfa0;
+      --white: #fffdf7;
+      --muted: #aebbd0;
+      --border: rgba(220,182,92,.23);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    html, body {
-      min-height: 100%;
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #162957 0%, var(--navy-dark) 68%);
-      color: var(--cream);
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--sans);
+      line-height: 1.7;
       overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
     }
 
     .stars {
       position: fixed;
       inset: 0;
-      pointer-events: none;
       z-index: 0;
+      pointer-events: none;
+      opacity: .55;
       background-image:
-        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,0.85), transparent),
-        radial-gradient(1.5px 1.5px at 28% 72%, rgba(255,231,163,0.75), transparent),
-        radial-gradient(2px 2px at 46% 24%, rgba(255,255,255,0.7), transparent),
-        radial-gradient(1.5px 1.5px at 64% 62%, rgba(255,255,255,0.8), transparent),
-        radial-gradient(2px 2px at 81% 16%, rgba(255,231,163,0.9), transparent),
-        radial-gradient(1.5px 1.5px at 90% 54%, rgba(255,255,255,0.7), transparent);
-      animation: twinkle 4.5s ease-in-out infinite alternate;
+        radial-gradient(1.5px 1.5px at 12% 18%, white, transparent),
+        radial-gradient(2px 2px at 38% 65%, var(--gold-light), transparent),
+        radial-gradient(1.5px 1.5px at 72% 22%, white, transparent),
+        radial-gradient(2px 2px at 88% 75%, var(--gold), transparent),
+        radial-gradient(1px 1px at 55% 40%, white, transparent);
+      animation: twinkle 5s ease-in-out infinite alternate;
     }
 
     @keyframes twinkle {
-      0% { opacity: 0.65; }
-      100% { opacity: 1; }
+      from { opacity: .25; }
+      to { opacity: .75; }
     }
+
+    /* INTRO */
 
     #introOverlay {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 100;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at center, #132550 0%, #050914 80%);
-      transition: opacity 0.7s ease, visibility 0.7s ease;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at center, #1b3158 0%, #0b142b 48%, #050914 100%);
+      transition: opacity .9s ease, visibility .9s ease;
     }
 
     #introOverlay.hidden {
@@ -75,163 +104,460 @@
     .intro-content {
       position: relative;
       z-index: 2;
+      padding: 25px;
       text-align: center;
-      padding: 24px;
+    }
+
+    .intro-label {
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: .3em;
+      font-size: .7rem;
+      margin-bottom: 22px;
     }
 
     .countdown-num {
-      font-size: clamp(5.5rem, 24vw, 11rem);
-      font-weight: 800;
+      font-size: clamp(7rem, 25vw, 12rem);
+      font-weight: 700;
       line-height: 1;
-      color: var(--gold-soft);
-      text-shadow: 0 0 28px rgba(243, 198, 95, 0.8), 0 0 70px rgba(243, 198, 95, 0.4);
-      animation: popIn 0.85s ease both;
+      color: var(--gold-light);
+      font-family: var(--serif);
+      text-shadow: 0 0 35px rgba(220,182,92,.5);
+      animation: popIn .85s ease both;
     }
 
     @keyframes popIn {
-      0% { transform: scale(0.45); opacity: 0; }
-      45% { transform: scale(1.12); opacity: 1; }
-      100% { transform: scale(0.96); opacity: 0.92; }
+      0% { transform: scale(.5); opacity: 0; }
+      60% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     .welcome-banner {
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      animation: bannerReveal 0.9s ease forwards;
+      animation: reveal .9s ease forwards;
     }
 
-    .welcome-banner.active { display: flex; }
+    .welcome-banner.active {
+      display: flex;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .welcome-sub {
-      font-size: clamp(0.95rem, 3vw, 1.2rem);
-      letter-spacing: 0.22em;
+      color: var(--gold-light);
+      font-size: .8rem;
+      letter-spacing: .18em;
       text-transform: uppercase;
-      color: var(--gold);
     }
 
     .welcome-title {
-      font-size: clamp(2.4rem, 9vw, 4.8rem);
-      font-weight: 800;
-      color: #ffffff;
-      text-shadow: 0 0 24px rgba(243, 198, 95, 0.9), 0 0 60px rgba(243, 198, 95, 0.5);
-    }
-
-    @keyframes bannerReveal {
-      0% { transform: translateY(18px) scale(0.92); opacity: 0; }
-      100% { transform: translateY(0) scale(1); opacity: 1; }
+      font-family: var(--serif);
+      font-size: clamp(2.7rem, 9vw, 5.5rem);
+      line-height: 1.15;
+      margin-top: 14px;
+      text-shadow: 0 5px 35px rgba(220,182,92,.3);
     }
 
     .intro-controls {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      z-index: 60;
+      position: absolute;
+      z-index: 5;
+      top: 22px;
+      right: 20px;
       display: flex;
-      gap: 10px;
+      gap: 9px;
     }
 
+    /* BUTTONS */
+
     .btn {
-      appearance: none;
       border: 1px solid var(--border);
-      background: rgba(16, 29, 61, 0.85);
-      color: var(--gold-soft);
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-size: 0.9rem;
+      border-radius: 50px;
+      padding: 10px 17px;
+      background: rgba(17,29,56,.9);
+      color: var(--gold-light);
+      font-size: .82rem;
       font-weight: 600;
       cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #f3c65f, #d79c28);
-      color: #091126;
+      background: linear-gradient(135deg, #f5dfa0, #c99a3f);
+      color: #10172a;
       border: none;
     }
+
+    /* MAIN LAYOUT */
 
     .page {
       position: relative;
       z-index: 1;
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 28px 18px 64px;
+      max-width: 1050px;
+      padding: 25px 22px 65px;
+      margin: auto;
     }
-
-    header.hero { text-align: center; padding: 18px 12px 26px; }
 
     .topbar {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
+      margin-bottom: 45px;
+    }
+
+    /* HERO */
+
+    .hero {
+      text-align: center;
+      padding: 45px 15px 55px;
     }
 
     .eyebrow {
       display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
       border: 1px solid var(--border);
-      color: var(--gold-soft);
-      font-size: 0.82rem;
-      letter-spacing: 0.16em;
+      background: rgba(220,182,92,.07);
+      padding: 7px 17px;
+      border-radius: 50px;
+      color: var(--gold-light);
+      font-size: .72rem;
+      letter-spacing: .18em;
       text-transform: uppercase;
-      margin-bottom: 12px;
-      background: rgba(243, 198, 95, 0.08);
+      margin-bottom: 25px;
     }
 
-    h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.15; color: #ffffff; }
-    h1 span { color: var(--gold); }
-    .subtitle { margin-top: 10px; color: var(--muted); font-size: 1.02rem; }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
-      margin-top: 20px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 7vw, 4.6rem);
+      line-height: 1.16;
+      font-weight: 600;
+      max-width: 850px;
+      margin: auto;
     }
 
-    .card-title { font-size: 1.25rem; color: var(--gold-soft); margin-bottom: 14px; }
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 20px auto 0;
+      max-width: 570px;
+    }
+
+    .hero-line {
+      width: 65px;
+      height: 2px;
+      background: var(--gold);
+      margin: 30px auto 0;
+    }
+
+    /* SECTION HEADINGS */
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-heading small {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-size: .68rem;
+    }
+
+    .section-heading h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      font-weight: 600;
+      margin-top: 7px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-top: 8px;
+    }
+
+    /* CHOIR PHOTO */
+
+    .choir-section {
+      margin-bottom: 75px;
+    }
 
     .photo-frame {
+      position: relative;
       width: 100%;
-      border-radius: 16px;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
-      border: 2px solid rgba(243, 198, 95, 0.55);
-      background: #091229;
-      aspect-ratio: 16 / 10;
+      border-radius: 15px;
+      border: 1px solid rgba(220,182,92,.4);
+      background: #111d38;
+      box-shadow: 0 25px 70px rgba(0,0,0,.38);
     }
 
     .photo-frame img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
-      display: block;
+      object-position: center;
+      transition: transform .8s ease;
     }
 
-    .note-text { font-size: 1.06rem; line-height: 1.75; color: var(--cream); }
-    .prayer-box { border-left: 3px solid var(--gold); padding-left: 16px; margin-top: 6px; }
-    .scripture { margin-top: 14px; color: var(--gold-soft); font-style: italic; font-size: 0.98rem; }
-    .amen-row { margin-top: 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .amen-count { color: var(--muted); font-size: 0.95rem; }
-    footer { text-align: center; margin-top: 34px; color: var(--muted); font-size: 0.9rem; }
+    .photo-frame:hover img {
+      transform: scale(1.025);
+    }
+
+    .photo-caption {
+      text-align: center;
+      color: var(--muted);
+      font-size: .82rem;
+      margin-top: 14px;
+      font-style: italic;
+    }
+
+    /* MESSAGE CARDS */
+
+    .message-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 65px;
+    }
+
+    .card {
+      position: relative;
+      background: linear-gradient(145deg, #172747, #101b34);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 15px 45px rgba(0,0,0,.2);
+      transition: border-color .3s ease, transform .3s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(220,182,92,.55);
+      transform: translateY(-3px);
+    }
+
+    .card-number {
+      color: rgba(220,182,92,.4);
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-family: var(--serif);
+      color: var(--gold-light);
+      font-size: 1.55rem;
+      margin-bottom: 17px;
+    }
+
+    .card p {
+      color: #e1e5ed;
+      font-size: .94rem;
+      line-height: 1.9;
+    }
+
+    .scripture {
+      color: var(--gold-light) !important;
+      border-top: 1px solid var(--border);
+      padding-top: 17px;
+      margin-top: 20px;
+      font-family: var(--serif);
+      font-style: italic;
+    }
+
+    /* AMEN */
+
+    .amen-section {
+      text-align: center;
+      padding: 50px 25px;
+      background:
+        radial-gradient(ellipse at center, rgba(220,182,92,.12), transparent 70%),
+        #101b34;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 70px;
+    }
+
+    .amen-section h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+    }
+
+    .amen-section p {
+      color: var(--muted);
+      margin: 12px 0 25px;
+      font-size: .92rem;
+    }
+
+    .amen-btn {
+      padding: 13px 34px;
+      font-size: .9rem;
+    }
+
+    .amen-count {
+      display: block;
+      margin-top: 17px;
+      color: var(--gold-light);
+      font-size: .85rem;
+    }
+
+    .amen-feedback {
+      display: block;
+      min-height: 25px;
+      margin-top: 9px;
+      color: var(--gold-light);
+      font-size: .85rem;
+    }
+
+    /* CLOSING */
+
+    .closing {
+      text-align: center;
+      padding: 25px 10px 50px;
+    }
+
+    .closing h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--gold-light);
+    }
+
+    .closing p {
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .closing-line {
+      width: 55px;
+      height: 1px;
+      background: var(--gold);
+      margin: 25px auto;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 10px 15px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .mc-credit {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(220,182,92,.12);
+    }
+
+    .mc-credit span {
+      display: block;
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .mc-credit a {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      transition: color .2s;
+    }
+
+    .mc-credit a:hover {
+      color: white;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 700px) {
+      .page {
+        padding: 16px 16px 45px;
+      }
+
+      .topbar {
+        justify-content: center;
+        margin-bottom: 30px;
+      }
+
+      .hero {
+        padding: 35px 5px 45px;
+      }
+
+      .message-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .card {
+        padding: 25px 22px;
+      }
+
+      .photo-frame {
+        aspect-ratio: 4 / 3;
+      }
+
+      .amen-section {
+        padding: 38px 18px;
+      }
+
+      .intro-controls {
+        top: 14px;
+        right: 12px;
+      }
+
+      .btn {
+        padding: 9px 13px;
+        font-size: .75rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <div class="stars"></div>
+
+  <!-- INTRO EXPERIENCE -->
 
   <div id="introOverlay" aria-live="polite">
     <canvas id="fireworksCanvas"></canvas>
+
     <div class="intro-controls">
       <button class="btn" id="introSoundBtn" type="button">Sound: ON</button>
       <button class="btn" id="skipIntroBtn" type="button">Skip Intro</button>
     </div>
+
     <div class="intro-content">
+      <div class="intro-label">A new beginning • A new season</div>
+
       <div class="countdown-num" id="countdownNum">5</div>
+
       <div class="welcome-banner" id="welcomeBanner">
         <div class="welcome-sub">Philadelphia Baptist Church Choir</div>
         <div class="welcome-title">Welcome to 2027</div>
@@ -240,183 +566,344 @@
   </div>
 
   <main class="page">
+
+    <!-- HEADER -->
+
+    <div class="topbar">
+      <button class="btn" id="headerSoundBtn" type="button">
+        Sound: ON
+      </button>
+
+      <button class="btn btn-gold" id="replayIntroBtn" type="button">
+        Replay 2027 Intro
+      </button>
+    </div>
+
+    <!-- HERO -->
+
     <header class="hero">
-      <div class="topbar">
-        <button class="btn" id="headerSoundBtn" type="button">Sound: ON</button>
-        <button class="btn btn-gold" id="replayIntroBtn" type="button">Replay 2027 Intro</button>
-      </div>
-      <div class="eyebrow">New Year 2027 Celebration</div>
-      <h1><span>Philadelphia Baptist Church</span> Choir</h1>
-      <p class="subtitle">Voices united in praise, thanksgiving, and expectation for 2027</p>
+      <div class="eyebrow">✦ New Year 2027 Celebration ✦</div>
+
+      <h1>
+        Philadelphia Baptist Church
+        <span>Choir</span>
+      </h1>
+
+      <p class="subtitle">
+        One voice. One faith. One purpose.
+        United in worship and thanksgiving as we step into a new year.
+      </p>
+
+      <div class="hero-line"></div>
     </header>
 
-    <section class="card">
-      <h2 class="card-title">Our Choir Family</h2>
+    <!-- CHOIR FAMILY -->
+
+    <section class="choir-section">
+
+      <div class="section-heading">
+        <small>Our people • Our memories</small>
+        <h2>Our Choir Family</h2>
+        <p>A family united by faith, fellowship and the gift of music.</p>
+      </div>
+
       <div class="photo-frame">
-        <img src="1001068711.jpg" alt="Philadelphia Baptist Church Choir together" />
+        <img
+          src="1001068711.jpg"
+          alt="Members of Philadelphia Baptist Church Choir"
+          loading="eager"
+        >
       </div>
+
+      <p class="photo-caption">
+        Together in fellowship, united in praise.
+      </p>
+
     </section>
 
-    <section class="card">
-      <h2 class="card-title">New Year Note</h2>
-      <p class="note-text">Happy New Year, beloved choir family! As we step into 2027, thank you for every rehearsal, every early morning, and every song lifted in faith. May our voices continue to carry healing, joy, and reverence to our congregation all year long.</p>
+    <!-- MESSAGES -->
+
+    <section class="message-grid">
+
+      <article class="card">
+        <div class="card-number">01</div>
+
+        <h3>A New Year Note</h3>
+
+        <p>
+          Happy New Year, beloved choir family!
+
+          As we step into 2027, we give thanks for every rehearsal,
+          every early morning, every sacrifice and every song lifted
+          in faith.
+
+          Thank you for being part of this beautiful journey.
+
+          May this new year bring renewed strength, greater unity,
+          unforgettable moments and countless reasons to rejoice.
+
+          May our voices continue to carry healing, joy and reverence
+          to our congregation throughout the year.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-number">02</div>
+
+        <h3>A New Year Prayer</h3>
+
+        <p>
+          Lord, thank You for bringing us into another year.
+
+          Renew our strength, guard our voices and deepen our unity
+          in 2027.
+
+          Fill every song we minister with Your Spirit. Bless our
+          families and homes, guide our steps and let our praise
+          draw many hearts closer to You.
+
+          May everything we do bring glory to Your name.
+          Amen.
+        </p>
+
+        <p class="scripture">
+          "Sing to the Lord a new song, for he has done marvelous
+          things." — Psalm 98:1
+        </p>
+      </article>
+
     </section>
 
-    <section class="card">
-      <h2 class="card-title">A New Year Prayer for Our Choir</h2>
-      <div class="prayer-box">
-        <p class="note-text">Lord, renew our strength, guard our voices, and deepen our unity in 2027. Fill every ministered song with Your Spirit, bless our families and homes, and let our praise draw many hearts closer to You.</p>
-        <p class="scripture">"Sing to the Lord a new song, for he has done marvelous things." — Psalm 98:1</p>
-      </div>
-      <div class="amen-row">
-        <button class="btn btn-gold" id="amenBtn" type="button">Say Amen</button>
-        <span class="amen-count" id="amenCount">0 Amens lifted</span>
-      </div>
+    <!-- AMEN INTERACTION -->
+
+    <section class="amen-section">
+
+      <h2>Let the Choir Say Amen</h2>
+
+      <p>
+        A new year, a renewed commitment and a heart full of gratitude.
+        If this prayer is yours too, join in.
+      </p>
+
+      <button class="btn btn-gold amen-btn" id="amenBtn" type="button">
+        Say Amen
+      </button>
+
+      <span class="amen-count" id="amenCount" aria-live="polite">
+        0 Amens lifted
+      </span>
+
+      <span class="amen-feedback" id="amenFeedback" aria-live="polite"></span>
+
     </section>
 
-    <footer>Philadelphia Baptist Church Choir &bull; Welcome to 2027</footer>
+    <!-- CLOSING -->
+
+    <section class="closing">
+      <h2>Here's to a Blessed 2027</h2>
+
+      <p>
+        May our songs rise higher, our faith grow stronger,
+        and our fellowship become deeper.
+      </p>
+
+      <div class="closing-line"></div>
+
+      <p>With love and gratitude,</p>
+      <p><strong>Philadelphia Baptist Church Choir</strong></p>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+      <p>Philadelphia Baptist Church Choir</p>
+      <p>Voices united in praise • Welcome to 2027</p>
+
+      <div class="mc-credit">
+        <span>Designed & Developed by</span>
+
+        <a
+          href="https://chahrd.github.io/Mayhem-Creative/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          MAYHEM CREATIVE
+        </a>
+      </div>
+
+      <p style="margin-top:18px;font-size:.7rem;">
+        © 2027 Philadelphia Baptist Church Choir.
+        All rights reserved.
+      </p>
+    </footer>
+
   </main>
 
   <script>
     (() => {
+      const $ = id => document.getElementById(id);
+
       let audioCtx = null;
       let muted = false;
 
+      const overlay = $("introOverlay");
+      const countEl = $("countdownNum");
+      const welcomeEl = $("welcomeBanner");
+      const canvas = $("fireworksCanvas");
+      const ctx = canvas.getContext("2d");
+
       function getAudio() {
         if (muted) return null;
+
         try {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return null;
-          if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          const AudioContext =
+            window.AudioContext || window.webkitAudioContext;
+
+          if (!AudioContext) return null;
+
+          if (!audioCtx) audioCtx = new AudioContext();
+
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+
           return audioCtx;
-        } catch (_) {
+        } catch {
           return null;
         }
       }
 
-      function syncSoundLabels() {
-        const text = muted ? "Sound: OFF" : "Sound: ON";
-        document.getElementById("introSoundBtn").textContent = text;
-        document.getElementById("headerSoundBtn").textContent = text;
+      function syncSound() {
+        const label = muted ? "Sound: OFF" : "Sound: ON";
+
+        $("introSoundBtn").textContent = label;
+        $("headerSoundBtn").textContent = label;
       }
 
-      function playTick(num) {
-        const ctx = getAudio();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(420 + (6 - num) * 75, now);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.22, now + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.45);
-        } catch (_) {}
+      function tone(frequency, duration = .4, volume = .12) {
+        const audio = getAudio();
+        if (!audio) return;
+
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        const now = audio.currentTime;
+
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, now);
+
+        gain.gain.setValueAtTime(.001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + .03);
+        gain.gain.exponentialRampToValueAtTime(
+          .001,
+          now + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+
+        oscillator.start(now);
+        oscillator.stop(now + duration + .05);
+      }
+
+      function playTick(number) {
+        tone(420 + (6 - number) * 75, .35, .16);
       }
 
       function playBoom() {
-        const ctx = getAudio();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(135, now);
-          osc.frequency.exponentialRampToValueAtTime(36, now + 0.5);
-          gain.gain.setValueAtTime(0.32, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.58);
-        } catch (_) {}
+        tone(90, .5, .2);
       }
 
       function playChord() {
-        const ctx = getAudio();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, now + i * 0.06);
-            gain.gain.setValueAtTime(0.001, now + i * 0.06);
-            gain.gain.linearRampToValueAtTime(0.1, now + i * 0.06 + 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.06 + 1.5);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + i * 0.06);
-            osc.stop(now + i * 0.06 + 1.6);
-          });
-        } catch (_) {}
+        [523.25, 659.25, 783.99, 1046.5].forEach(
+          (frequency, index) => {
+            setTimeout(() => tone(frequency, 1.2, .08), index * 70);
+          }
+        );
       }
 
-      const canvas = document.getElementById("fireworksCanvas");
-      const ctx2d = canvas && canvas.getContext ? canvas.getContext("2d") : null;
-      const palette = ["#f3c65f", "#ffe7a3", "#68d8ff", "#ff85a1", "#ffffff", "#a8ff78"];
+      /* FIREWORKS */
+
+      const palette = [
+        "#f3c65f",
+        "#ffe7a3",
+        "#68d8ff",
+        "#ff85a1",
+        "#ffffff",
+        "#a8ff78"
+      ];
+
       let rockets = [];
       let particles = [];
       let fireworksOn = false;
       let launchTimer = null;
       let rafId = null;
+      let lastFrame = 0;
 
       function resize() {
-        if (!canvas) return;
-        canvas.width = window.innerWidth || 360;
-        canvas.height = window.innerHeight || 640;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = window.innerWidth * ratio;
+        canvas.height = window.innerHeight * ratio;
+
+        canvas.style.width = window.innerWidth + "px";
+        canvas.style.height = window.innerHeight + "px";
+
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       }
+
       resize();
       window.addEventListener("resize", resize);
 
       function spawnRocket() {
-        if (!fireworksOn || !canvas) return;
+        if (!fireworksOn) return;
+
         rockets.push({
-          x: canvas.width * (0.18 + Math.random() * 0.64),
-          y: canvas.height + 10,
-          targetY: canvas.height * (0.18 + Math.random() * 0.32),
-          speed: 8 + Math.random() * 4,
+          x: window.innerWidth * (.18 + Math.random() * .64),
+          y: window.innerHeight + 10,
+          targetY: window.innerHeight * (.18 + Math.random() * .32),
+          speed: 6 + Math.random() * 3,
           color: palette[Math.floor(Math.random() * palette.length)]
         });
       }
 
       function explode(x, y, color) {
         playBoom();
+
         for (let i = 0; i < 48; i++) {
-          const angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.25;
-          const speed = 1.8 + Math.random() * 5;
+          const angle = Math.PI * 2 * i / 48;
+          const speed = 1.5 + Math.random() * 4.5;
+
           particles.push({
             x, y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             alpha: 1,
-            decay: 0.016 + Math.random() * 0.016,
-            color: Math.random() < 0.25 ? "#ffe7a3" : color,
-            size: 1.8 + Math.random() * 2.2
+            decay: .012 + Math.random() * .015,
+            color: Math.random() < .25 ? "#ffe7a3" : color,
+            size: 1.5 + Math.random() * 2
           });
         }
       }
 
-      function drawFireworks() {
-        if (!ctx2d) return;
-        ctx2d.fillStyle = "rgba(5, 9, 20, 0.24)";
-        ctx2d.fillRect(0, 0, canvas.width, canvas.height);
+      function drawFireworks(time = 0) {
+        if (!ctx) return;
+
+        const delta = Math.min((time - lastFrame) / 16.67 || 1, 2);
+        lastFrame = time;
+
+        ctx.fillStyle = "rgba(5, 9, 20, .23)";
+        ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
 
         for (let i = rockets.length - 1; i >= 0; i--) {
           const r = rockets[i];
-          r.y -= r.speed;
-          ctx2d.beginPath();
-          ctx2d.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
-          ctx2d.fillStyle = r.color;
-          ctx2d.fill();
+
+          r.y -= r.speed * delta;
+
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = r.color;
+          ctx.fill();
+
           if (r.y <= r.targetY) {
             explode(r.x, r.y, r.color);
             rockets.splice(i, 1);
@@ -425,38 +912,50 @@
 
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.065;
-          p.alpha -= p.decay;
-          if (p.alpha <= 0) { particles.splice(i, 1); continue; }
-          ctx2d.globalAlpha = Math.max(0, p.alpha);
-          ctx2d.beginPath();
-          ctx2d.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx2d.fillStyle = p.color;
-          ctx2d.fill();
+
+          p.x += p.vx * delta;
+          p.y += p.vy * delta;
+          p.vy += .045 * delta;
+          p.alpha -= p.decay * delta;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
         }
-        ctx2d.globalAlpha = 1;
+
+        ctx.globalAlpha = 1;
 
         if (fireworksOn || rockets.length || particles.length) {
           rafId = requestAnimationFrame(drawFireworks);
         } else {
-          ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         }
       }
 
-      const overlay = document.getElementById("introOverlay");
-      const countEl = document.getElementById("countdownNum");
-      const welcomeEl = document.getElementById("welcomeBanner");
+      /* INTRO CONTROL */
+
       let timers = [];
 
       function clearIntro() {
         timers.forEach(clearTimeout);
         timers = [];
+
         clearInterval(launchTimer);
         launchTimer = null;
+
         fireworksOn = false;
-        cancelAnimationFrame(rafId);
+
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
       }
 
       function finishIntro() {
@@ -466,34 +965,47 @@
 
       function startIntro() {
         clearIntro();
+
         rockets = [];
         particles = [];
-        if (ctx2d) ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+        lastFrame = 0;
+
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
         overlay.classList.remove("hidden");
         welcomeEl.classList.remove("active");
+
         countEl.style.display = "block";
 
-        [5, 4, 3, 2, 1].forEach((n, idx) => {
+        [5, 4, 3, 2, 1].forEach((number, index) => {
           timers.push(setTimeout(() => {
-            countEl.textContent = String(n);
+            countEl.textContent = number;
+
             countEl.style.animation = "none";
             void countEl.offsetWidth;
-            countEl.style.animation = "popIn 0.85s ease both";
-            playTick(n);
-          }, idx * 1000));
+            countEl.style.animation = "popIn .85s ease both";
+
+            playTick(number);
+          }, index * 1000));
         });
 
         timers.push(setTimeout(() => {
           countEl.style.display = "none";
+
           fireworksOn = true;
           drawFireworks();
+
           spawnRocket();
+
           launchTimer = setInterval(spawnRocket, 520);
         }, 5000));
 
         timers.push(setTimeout(() => {
           fireworksOn = false;
+
           clearInterval(launchTimer);
+          launchTimer = null;
+
           welcomeEl.classList.add("active");
           playChord();
         }, 8000));
@@ -501,34 +1013,71 @@
         timers.push(setTimeout(finishIntro, 10600));
       }
 
-      function toggleMute(e) {
-        if (e) e.stopPropagation();
+      function toggleMute(event) {
+        event.stopPropagation();
+
         muted = !muted;
-        syncSoundLabels();
+        syncSound();
+
         if (!muted) getAudio();
       }
 
-      document.getElementById("introSoundBtn").addEventListener("click", toggleMute);
-      document.getElementById("headerSoundBtn").addEventListener("click", toggleMute);
-      document.getElementById("skipIntroBtn").addEventListener("click", (e) => { e.stopPropagation(); finishIntro(); });
-      document.getElementById("replayIntroBtn").addEventListener("click", startIntro);
-      window.addEventListener("pointerdown", () => { if (!muted) getAudio(); }, { once: true });
+      $("introSoundBtn").addEventListener("click", toggleMute);
+      $("headerSoundBtn").addEventListener("click", toggleMute);
+
+      $("skipIntroBtn").addEventListener("click", finishIntro);
+
+      $("replayIntroBtn").addEventListener("click", startIntro);
+
+      window.addEventListener("pointerdown", () => {
+        if (!muted) getAudio();
+      }, { once: true });
+
+      /* AMEN COUNTER */
+
+      const STORAGE_KEY = "pbcc_2027_amens";
 
       let amens = 0;
-      try { amens = Number(localStorage.getItem("pbcc_2027_amens") || 0); } catch (_) {}
-      const amenEl = document.getElementById("amenCount");
-      const renderAmens = () => { amenEl.textContent = `${amens} ${amens === 1 ? "Amen" : "Amens"} lifted`; };
+
+      try {
+        amens = Math.max(
+          0,
+          Number(localStorage.getItem(STORAGE_KEY)) || 0
+        );
+      } catch {}
+
+      const amenEl = $("amenCount");
+      const feedback = $("amenFeedback");
+
+      function renderAmens() {
+        amenEl.textContent =
+          `${amens} ${amens === 1 ? "Amen" : "Amens"} lifted`;
+      }
+
       renderAmens();
 
-      document.getElementById("amenBtn").addEventListener("click", () => {
-        amens += 1;
-        try { localStorage.setItem("pbcc_2027_amens", String(amens)); } catch (_) {}
+      $("amenBtn").addEventListener("click", () => {
+        amens++;
+
+        try {
+          localStorage.setItem(STORAGE_KEY, String(amens));
+        } catch {}
+
         renderAmens();
+
+        feedback.textContent = "Amen! May this year be filled with blessings.";
+
         playChord();
+
+        setTimeout(() => {
+          feedback.textContent = "";
+        }, 3500);
       });
 
       startIntro();
+
     })();
   </script>
+
 </body>
 </html>
