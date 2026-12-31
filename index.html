@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philadelphia Baptist Church Choir — Welcome to 2027</title>
+  <style>
+    :root {
+      --navy-dark: #070d1f;
+      --navy-mid: #101d3d;
+      --gold: #f3c65f;
+      --gold-soft: #ffe7a3;
+      --cream: #f8f5ec;
+      --muted: #c8d2e8;
+      --card-bg: rgba(16, 29, 61, 0.78);
+      --border: rgba(243, 198, 95, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #162957 0%, var(--navy-dark) 68%);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* Starfield background */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1.5px 1.5px at 28% 72%, rgba(255,231,163,0.75), transparent),
+        radial-gradient(2px 2px at 46% 24%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 64% 62%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(2px 2px at 81% 16%, rgba(255,231,163,0.9), transparent),
+        radial-gradient(1.5px 1.5px at 90% 54%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 35% 88%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 73% 84%, rgba(255,231,163,0.65), transparent);
+      animation: twinkle 4.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+
+    /* Intro Overlay */
+    #introOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #132550 0%, #050914 80%);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #introOverlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #fireworksCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .countdown-num {
+      font-size: clamp(5.5rem, 24vw, 11rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--gold-soft);
+      text-shadow: 0 0 28px rgba(243, 198, 95, 0.8), 0 0 70px rgba(243, 198, 95, 0.4);
+      animation: popIn 0.85s ease both;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.45); opacity: 0; }
+      45% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(0.96); opacity: 0.92; }
+    }
+
+    .welcome-banner {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: bannerReveal 0.9s ease forwards;
+    }
+
+    .welcome-banner.active {
+      display: flex;
+    }
+
+    .welcome-sub {
+      font-size: clamp(0.95rem, 3vw, 1.2rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .welcome-title {
+      font-size: clamp(2.4rem, 9vw, 4.8rem);
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 24px rgba(243, 198, 95, 0.9), 0 0 60px rgba(243, 198, 95, 0.5);
+    }
+
+    @keyframes bannerReveal {
+      0% { transform: translateY(18px) scale(0.92); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .intro-controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 60;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(16, 29, 61, 0.85);
+      color: var(--gold-soft);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(243, 198, 95, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f3c65f, #d79c28);
+      color: #091126;
+      border: none;
+    }
+
+    /* Main Homepage */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 18px 12px 26px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--gold-soft);
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      background: rgba(243, 198, 95, 0.08);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      margin-top: 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(243, 198, 95, 0.55);
+      background: #091229;
+      aspect-ratio: 16 / 10;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    
