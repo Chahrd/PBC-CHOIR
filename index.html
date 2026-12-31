@@ -12,15 +12,11 @@
       --gold-soft: #ffe7a3;
       --cream: #f8f5ec;
       --muted: #c8d2e8;
-      --card-bg: rgba(16, 29, 61, 0.78);
+      --card-bg: rgba(16, 29, 61, 0.82);
       --border: rgba(243, 198, 95, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       min-height: 100%;
@@ -30,7 +26,6 @@
       overflow-x: hidden;
     }
 
-    /* Starfield background */
     .stars {
       position: fixed;
       inset: 0;
@@ -42,9 +37,7 @@
         radial-gradient(2px 2px at 46% 24%, rgba(255,255,255,0.7), transparent),
         radial-gradient(1.5px 1.5px at 64% 62%, rgba(255,255,255,0.8), transparent),
         radial-gradient(2px 2px at 81% 16%, rgba(255,231,163,0.9), transparent),
-        radial-gradient(1.5px 1.5px at 90% 54%, rgba(255,255,255,0.7), transparent),
-        radial-gradient(1px 1px at 35% 88%, rgba(255,255,255,0.6), transparent),
-        radial-gradient(1.5px 1.5px at 73% 84%, rgba(255,231,163,0.65), transparent);
+        radial-gradient(1.5px 1.5px at 90% 54%, rgba(255,255,255,0.7), transparent);
       animation: twinkle 4.5s ease-in-out infinite alternate;
     }
 
@@ -53,7 +46,6 @@
       100% { opacity: 1; }
     }
 
-    /* Intro Overlay */
     #introOverlay {
       position: fixed;
       inset: 0;
@@ -63,7 +55,7 @@
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle at center, #132550 0%, #050914 80%);
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
     }
 
     #introOverlay.hidden {
@@ -110,9 +102,7 @@
       animation: bannerReveal 0.9s ease forwards;
     }
 
-    .welcome-banner.active {
-      display: flex;
-    }
+    .welcome-banner.active { display: flex; }
 
     .welcome-sub {
       font-size: clamp(0.95rem, 3vw, 1.2rem);
@@ -152,13 +142,6 @@
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .btn:hover {
-      background: rgba(243, 198, 95, 0.18);
-      transform: translateY(-1px);
     }
 
     .btn-gold {
@@ -167,7 +150,6 @@
       border: none;
     }
 
-    /* Main Homepage */
     .page {
       position: relative;
       z-index: 1;
@@ -176,10 +158,7 @@
       padding: 28px 18px 64px;
     }
 
-    header.hero {
-      text-align: center;
-      padding: 18px 12px 26px;
-    }
+    header.hero { text-align: center; padding: 18px 12px 26px; }
 
     .topbar {
       display: flex;
@@ -202,22 +181,9 @@
       background: rgba(243, 198, 95, 0.08);
     }
 
-    h1 {
-      font-size: clamp(2rem, 6vw, 3.1rem);
-      line-height: 1.15;
-      color: #ffffff;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    h1 span {
-      color: var(--gold);
-    }
-
-    .subtitle {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
+    h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.15; color: #ffffff; }
+    h1 span { color: var(--gold); }
+    .subtitle { margin-top: 10px; color: var(--muted); font-size: 1.02rem; }
 
     .card {
       background: var(--card-bg);
@@ -226,20 +192,11 @@
       padding: 22px;
       margin-top: 20px;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(10px);
     }
 
-    .card-title {
-      font-size: 1.25rem;
-      color: var(--gold-soft);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .card-title { font-size: 1.25rem; color: var(--gold-soft); margin-bottom: 14px; }
 
     .photo-frame {
-      position: relative;
       width: 100%;
       border-radius: 16px;
       overflow: hidden;
@@ -256,4 +213,322 @@
       display: block;
     }
 
-    
+    .note-text { font-size: 1.06rem; line-height: 1.75; color: var(--cream); }
+    .prayer-box { border-left: 3px solid var(--gold); padding-left: 16px; margin-top: 6px; }
+    .scripture { margin-top: 14px; color: var(--gold-soft); font-style: italic; font-size: 0.98rem; }
+    .amen-row { margin-top: 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .amen-count { color: var(--muted); font-size: 0.95rem; }
+    footer { text-align: center; margin-top: 34px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div id="introOverlay" aria-live="polite">
+    <canvas id="fireworksCanvas"></canvas>
+    <div class="intro-controls">
+      <button class="btn" id="introSoundBtn" type="button">Sound: ON</button>
+      <button class="btn" id="skipIntroBtn" type="button">Skip Intro</button>
+    </div>
+    <div class="intro-content">
+      <div class="countdown-num" id="countdownNum">5</div>
+      <div class="welcome-banner" id="welcomeBanner">
+        <div class="welcome-sub">Philadelphia Baptist Church Choir</div>
+        <div class="welcome-title">Welcome to 2027</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="hero">
+      <div class="topbar">
+        <button class="btn" id="headerSoundBtn" type="button">Sound: ON</button>
+        <button class="btn btn-gold" id="replayIntroBtn" type="button">Replay 2027 Intro</button>
+      </div>
+      <div class="eyebrow">New Year 2027 Celebration</div>
+      <h1><span>Philadelphia Baptist Church</span> Choir</h1>
+      <p class="subtitle">Voices united in praise, thanksgiving, and expectation for 2027</p>
+    </header>
+
+    <section class="card">
+      <h2 class="card-title">Our Choir Family</h2>
+      <div class="photo-frame">
+        <img src="1001068711.jpg" alt="Philadelphia Baptist Church Choir together" />
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">New Year Note</h2>
+      <p class="note-text">Happy New Year, beloved choir family! As we step into 2027, thank you for every rehearsal, every early morning, and every song lifted in faith. May our voices continue to carry healing, joy, and reverence to our congregation all year long.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">A New Year Prayer for Our Choir</h2>
+      <div class="prayer-box">
+        <p class="note-text">Lord, renew our strength, guard our voices, and deepen our unity in 2027. Fill every ministered song with Your Spirit, bless our families and homes, and let our praise draw many hearts closer to You.</p>
+        <p class="scripture">"Sing to the Lord a new song, for he has done marvelous things." — Psalm 98:1</p>
+      </div>
+      <div class="amen-row">
+        <button class="btn btn-gold" id="amenBtn" type="button">Say Amen</button>
+        <span class="amen-count" id="amenCount">0 Amens lifted</span>
+      </div>
+    </section>
+
+    <footer>Philadelphia Baptist Church Choir &bull; Welcome to 2027</footer>
+  </main>
+
+  <script>
+    (() => {
+      let audioCtx = null;
+      let muted = false;
+
+      function getAudio() {
+        if (muted) return null;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          return audioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function syncSoundLabels() {
+        const text = muted ? "Sound: OFF" : "Sound: ON";
+        document.getElementById("introSoundBtn").textContent = text;
+        document.getElementById("headerSoundBtn").textContent = text;
+      }
+
+      function playTick(num) {
+        const ctx = getAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(420 + (6 - num) * 75, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.22, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } catch (_) {}
+      }
+
+      function playBoom() {
+        const ctx = getAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(135, now);
+          osc.frequency.exponentialRampToValueAtTime(36, now + 0.5);
+          gain.gain.setValueAtTime(0.32, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.58);
+        } catch (_) {}
+      }
+
+      function playChord() {
+        const ctx = getAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + i * 0.06);
+            gain.gain.setValueAtTime(0.001, now + i * 0.06);
+            gain.gain.linearRampToValueAtTime(0.1, now + i * 0.06 + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.06 + 1.5);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.06);
+            osc.stop(now + i * 0.06 + 1.6);
+          });
+        } catch (_) {}
+      }
+
+      const canvas = document.getElementById("fireworksCanvas");
+      const ctx2d = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+      const palette = ["#f3c65f", "#ffe7a3", "#68d8ff", "#ff85a1", "#ffffff", "#a8ff78"];
+      let rockets = [];
+      let particles = [];
+      let fireworksOn = false;
+      let launchTimer = null;
+      let rafId = null;
+
+      function resize() {
+        if (!canvas) return;
+        canvas.width = window.innerWidth || 360;
+        canvas.height = window.innerHeight || 640;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      function spawnRocket() {
+        if (!fireworksOn || !canvas) return;
+        rockets.push({
+          x: canvas.width * (0.18 + Math.random() * 0.64),
+          y: canvas.height + 10,
+          targetY: canvas.height * (0.18 + Math.random() * 0.32),
+          speed: 8 + Math.random() * 4,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+
+      function explode(x, y, color) {
+        playBoom();
+        for (let i = 0; i < 48; i++) {
+          const angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.25;
+          const speed = 1.8 + Math.random() * 5;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.016 + Math.random() * 0.016,
+            color: Math.random() < 0.25 ? "#ffe7a3" : color,
+            size: 1.8 + Math.random() * 2.2
+          });
+        }
+      }
+
+      function drawFireworks() {
+        if (!ctx2d) return;
+        ctx2d.fillStyle = "rgba(5, 9, 20, 0.24)";
+        ctx2d.fillRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.y -= r.speed;
+          ctx2d.beginPath();
+          ctx2d.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+          ctx2d.fillStyle = r.color;
+          ctx2d.fill();
+          if (r.y <= r.targetY) {
+            explode(r.x, r.y, r.color);
+            rockets.splice(i, 1);
+          }
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.065;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+          ctx2d.globalAlpha = Math.max(0, p.alpha);
+          ctx2d.beginPath();
+          ctx2d.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx2d.fillStyle = p.color;
+          ctx2d.fill();
+        }
+        ctx2d.globalAlpha = 1;
+
+        if (fireworksOn || rockets.length || particles.length) {
+          rafId = requestAnimationFrame(drawFireworks);
+        } else {
+          ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      const overlay = document.getElementById("introOverlay");
+      const countEl = document.getElementById("countdownNum");
+      const welcomeEl = document.getElementById("welcomeBanner");
+      let timers = [];
+
+      function clearIntro() {
+        timers.forEach(clearTimeout);
+        timers = [];
+        clearInterval(launchTimer);
+        launchTimer = null;
+        fireworksOn = false;
+        cancelAnimationFrame(rafId);
+      }
+
+      function finishIntro() {
+        clearIntro();
+        overlay.classList.add("hidden");
+      }
+
+      function startIntro() {
+        clearIntro();
+        rockets = [];
+        particles = [];
+        if (ctx2d) ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+        overlay.classList.remove("hidden");
+        welcomeEl.classList.remove("active");
+        countEl.style.display = "block";
+
+        [5, 4, 3, 2, 1].forEach((n, idx) => {
+          timers.push(setTimeout(() => {
+            countEl.textContent = String(n);
+            countEl.style.animation = "none";
+            void countEl.offsetWidth;
+            countEl.style.animation = "popIn 0.85s ease both";
+            playTick(n);
+          }, idx * 1000));
+        });
+
+        timers.push(setTimeout(() => {
+          countEl.style.display = "none";
+          fireworksOn = true;
+          drawFireworks();
+          spawnRocket();
+          launchTimer = setInterval(spawnRocket, 520);
+        }, 5000));
+
+        timers.push(setTimeout(() => {
+          fireworksOn = false;
+          clearInterval(launchTimer);
+          welcomeEl.classList.add("active");
+          playChord();
+        }, 8000));
+
+        timers.push(setTimeout(finishIntro, 10600));
+      }
+
+      function toggleMute(e) {
+        if (e) e.stopPropagation();
+        muted = !muted;
+        syncSoundLabels();
+        if (!muted) getAudio();
+      }
+
+      document.getElementById("introSoundBtn").addEventListener("click", toggleMute);
+      document.getElementById("headerSoundBtn").addEventListener("click", toggleMute);
+      document.getElementById("skipIntroBtn").addEventListener("click", (e) => { e.stopPropagation(); finishIntro(); });
+      document.getElementById("replayIntroBtn").addEventListener("click", startIntro);
+      window.addEventListener("pointerdown", () => { if (!muted) getAudio(); }, { once: true });
+
+      let amens = 0;
+      try { amens = Number(localStorage.getItem("pbcc_2027_amens") || 0); } catch (_) {}
+      const amenEl = document.getElementById("amenCount");
+      const renderAmens = () => { amenEl.textContent = `${amens} ${amens === 1 ? "Amen" : "Amens"} lifted`; };
+      renderAmens();
+
+      document.getElementById("amenBtn").addEventListener("click", () => {
+        amens += 1;
+        try { localStorage.setItem("pbcc_2027_amens", String(amens)); } catch (_) {}
+        renderAmens();
+        playChord();
+      });
+
+      startIntro();
+    })();
+  </script>
+</body>
+</html>
